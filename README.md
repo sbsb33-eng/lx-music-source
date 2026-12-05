@@ -1,3 +1,9 @@
+
+## 音源可用性
+
+![音源可用性](https://raw.githubusercontent.com/sbsb33-eng/lx-music-source/health-status/status.svg)
+
+
 # lx-music-source
 洛雪音乐源，内容源于网络
 
