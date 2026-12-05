@@ -1,0 +1,51 @@
+name: 同步上游
+
+on:
+  schedule:
+    # UTC 18:30 = 北京时间 02:30，错开音源探测任务的 01:00
+    # 避开整点，减少 GitHub 调度延迟
+    - cron: '30 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出本仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 拉取上游并合并
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # 添加上游远程（已存在则忽略）
+          git remote add upstream https://github.com/pdone/lx-music-source.git 2>/dev/null || true
+          git fetch upstream main
+
+          # 检查是否已经是最新，避免无意义提交
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "已是最新，无需同步"
+            exit 0
+          fi
+
+          # 尝试合并；冲突则中止并报错，不留下半合并状态
+          if git merge upstream/main --no-edit -m "chore: 同步上游 $(TZ=Asia/Shanghai date +%Y-%m-%d)"; then
+            git push origin main
+            echo "同步完成"
+          else
+            echo "::error::合并冲突，需手动处理"
+            git merge --abort
+            exit 1
+          fi
