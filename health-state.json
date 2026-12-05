@@ -1,0 +1,82 @@
+{
+  "hosts": {
+    "175.27.166.236": {
+      "consecutive_failures": 0,
+      "last_status": "异常"
+    },
+    "97.64.37.235": {
+      "consecutive_failures": 0,
+      "last_status": "异常"
+    },
+    "api.huibq.com": {
+      "consecutive_failures": 1,
+      "last_status": "异常"
+    },
+    "api.ikunshare.com": {
+      "consecutive_failures": 1,
+      "last_status": "异常"
+    },
+    "api.lingchuan.com": {
+      "consecutive_failures": 1,
+      "last_status": "异常"
+    },
+    "api.music.lerd.dpdns.org": {
+      "consecutive_failures": 0,
+      "last_status": "可用"
+    },
+    "api.vsaa.cn": {
+      "consecutive_failures": 0,
+      "last_status": "可用"
+    },
+    "api.xcvts.cn": {
+      "consecutive_failures": 0,
+      "last_status": "可用"
+    },
+    "github.com": {
+      "consecutive_failures": 0,
+      "last_status": "可用"
+    },
+    "lxmusicapi.onrender.com": {
+      "consecutive_failures": 1,
+      "last_status": "异常"
+    },
+    "music-api.gdstudio.xyz": {
+      "consecutive_failures": 0,
+      "last_status": "可用"
+    },
+    "music-dl.sayqz.com": {
+      "consecutive_failures": 1,
+      "last_status": "异常"
+    },
+    "music.haitangw.cc": {
+      "consecutive_failures": 0,
+      "last_status": "异常"
+    },
+    "music.nxinxz.com": {
+      "consecutive_failures": 0,
+      "last_status": "可用"
+    },
+    "musicapi.haitangw.net": {
+      "consecutive_failures": 0,
+      "last_status": "异常"
+    },
+    "oiapi.net": {
+      "consecutive_failures": 0,
+      "last_status": "可用"
+    },
+    "proxy.qishui.vsaa.cn": {
+      "consecutive_failures": 1,
+      "last_status": "异常"
+    }
+  },
+  "sources": {
+    "flower": "异常",
+    "grass": "异常",
+    "huibq": "异常",
+    "ikun": "异常",
+    "juhe": "可用",
+    "lx": "可用",
+    "qdy": "可用"
+  },
+  "updated_at": "2026-12-05 10:16"
+}
